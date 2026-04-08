@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Оформлення замовлення{% endblock %}
+
+{% block content %}
+<h2>Оформлення замовлення</h2>
+
+<div class="row">
+    <div class="col-md-8">
+        <form action="{% url 'orders:checkout_create' %}" method="post">
+            {% csrf_token %}
+            <div class="mb-3">
+                <label class="form-label">Ім'я</label>
+                <input type="text" name="first_name" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Прізвище</label>
+                <input type="text" name="last_name" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Email</label>
+                <input type="email" name="email" class="form-control"
+                       value="{{ user.email|default:'' }}" required>
+            </div>
+            <h4 class="mb-3">До сплати: <span class="text-success">{{ total_price }} грн</span></h4>
+            <button type="submit" class="btn btn-success btn-lg">Перейти до оплати (Stripe)</button>
+        </form>
+    </div>
+    <div class="col-md-4">
+        <h5>Ваше замовлення</h5>
+        <ul class="list-group">
+            {% for item in cart %}
+            <li class="list-group-item d-flex justify-content-between">
+                <span>{{ item.book.title }} x{{ item.quantity }}</span>
+                <span>{{ item.total }} грн</span>
+            </li>
+            {% endfor %}
+            <li class="list-group-item d-flex justify-content-between fw-bold">
+                <span>Разом</span>
+                <span>{{ total_price }} грн</span>
+            </li>
+        </ul>
+    </div>
+</div>
+{% endblock %}

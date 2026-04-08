@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Профіль{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <h2>Профіль користувача</h2>
+        <div class="card">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4 text-center">
+                        {% if user.avatar %}
+                        <img src="{{ user.avatar.url }}" class="rounded-circle img-fluid" alt="Avatar" style="max-width:150px">
+                        {% else %}
+                        <div class="rounded-circle bg-secondary text-white d-inline-flex align-items-center justify-content-center" style="width:150px;height:150px;font-size:3rem">
+                            {{ user.username.0|upper }}
+                        </div>
+                        {% endif %}
+                    </div>
+                    <div class="col-md-8">
+                        <h4>{{ user.get_full_name|default:user.username }}</h4>
+                        <p><strong>Username:</strong> {{ user.username }}</p>
+                        <p><strong>Email:</strong> {{ user.email|default:"—" }}</p>
+                        <p><strong>Телефон:</strong> {{ user.phone|default:"—" }}</p>
+                        <p><strong>Дата реєстрації:</strong> {{ user.date_joined|date:"d.m.Y" }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

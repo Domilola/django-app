@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block title %}Замовлення оформлено{% endblock %}
+
+{% block content %}
+<div class="text-center py-5">
+    <h1 class="text-success">Замовлення #{{ order.pk }} оформлено!</h1>
+    <p class="lead">Дякуємо за ваше замовлення. Підтвердження надіслано на {{ order.email }}.</p>
+    <a href="{% url 'books:book_list' %}" class="btn btn-primary btn-lg mt-3">Продовжити покупки</a>
+</div>
+{% endblock %}
